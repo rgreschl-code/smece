@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odvozi – admin</title>
+<style>
+  :root {
+    --tamno: #1b2430;
+    --sivo: #667085;
+    --pozadina: #f2f5f4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--pozadina);
+    color: var(--tamno);
+  }
+  header {
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: #fff;
+    padding: 28px 32px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 6px 0 0; opacity: .9; font-size: 15px; }
+  main { max-width: 1200px; margin: 28px auto; padding: 0 24px; }
+  .mreza {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .kartica {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    border-top: 6px solid var(--boja);
+  }
+  .kartica-zaglavlje {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ikona {
+    font-size: 36px;
+    width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--boja-svijetla);
+    border-radius: 14px;
+  }
+  .kartica h2 { margin: 0; font-size: 20px; }
+  .kartica small { color: var(--sivo); }
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--boja); border-color: transparent; }
+  .brojac { font-size: 14px; color: var(--sivo); margin-top: 8px; }
+  button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--boja);
+    transition: transform .1s, filter .15s;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:active { transform: scale(.98); }
+  .akcije {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .akcije button { flex: 1; min-width: 200px; }
+  .opasno { background: #c62828 !important; }
+  .info {
+    background: #e8f5e9;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--tamno);
+    margin-top: 16px;
+  }
+  #ispis {
+    width: 100%;
+    min-height: 220px;
+    margin-top: 16px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    background: #101828;
+    color: #d1fadf;
+    border: 0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .naslov-sekcije { margin: 36px 0 4px; font-size: 18px; }
+  .poruka {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--tamno); color: #fff; padding: 12px 20px;
+    border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .poruka.vidi { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗓️ Raspored odvoza</h1>
+  <p>Upiši datume po vrsti, pa preuzmi odvozi.json i stavi ga u GitHub repo.</p>
+</header>
+
+<main>
+  <div class="mreza">
+
+    <section class="kartica" style="--boja:#1e88e5; --boja-svijetla:#e3f2fd">
+      <div class="kartica-zaglavlje">
+        <div class="ikona">♻️</div>
+        <div><h2>Plastika/metal</h2><small>Npr. 28.01., 25.02., 25.03.</small></div>
+      </div>
+      <textarea id="unos-plastika" placeholder="28.01., 25.02., 25.03., ..."></textarea>
+      <div class="brojac" id="br-plastika"></div>
+    </section>
+
+    <section class="kartica" style="--boja:#8d6e63; --boja-svijetla:#efebe9">
+      <div class="kartica-zaglavlje">
+        <div class="ikona">📰</div>
+        <div><h2>Papir</h2><small>Npr. 21.01., 18.02., 18.03.</small></div>
+      </div>
+      <textarea id="unos-papir" placeholder="21.01., 18.02., 18.03., ..."></textarea>
+      <div class="brojac" id="br-papir"></div>
+    </section>
+
+    <section class="kartica" style="--boja:#43a047; --boja-svijetla:#e8f5e9">
+      <div class="kartica-zaglavlje">
+        <div class="ikona">🍾</div>
+        <div><h2>Staklo</h2><small>Npr. 14.01., 11.02., 11.03.</small></div>
+      </div>
+      <textarea id="unos-staklo" placeholder="14.01., 11.02., 11.03., ..."></textarea>
+      <div class="brojac" id="br-staklo"></div>
+    </section>
+
+  </div>
+
+  <h3 class="naslov-sekcije">Godina</h3>
+  <div class="kartica" style="--boja:#2e7d32; --boja-svijetla:#e8f5e9; max-width:240px">
+    <input id="godina" type="number" value="2027"
+      style="width:100%; padding:10px; font-size:16px; border:1px solid #d0d5dd; border-radius:10px">
+    <small>Godina za datume bez oznake i za ponedjeljke (smeće).</small>
+  </div>
+
+  <div class="akcije">
+    <button id="generiraj" style="--boja:#2e7d32">Generiraj JSON</button>
+    <button id="preuzmi" style="--boja:#1e88e5">Preuzmi odvozi.json</button>
+    <button id="ocisti" class="opasno" style="--boja:#c62828">Obriši sve unose</button>
+  </div>
+
+  <div class="info" id="info-smece" style="display:none"></div>
+
+  <textarea id="ispis" readonly placeholder="Ovdje se pojavljuje generirani JSON..."></textarea>
+</main>
+
+<div class="poruka" id="poruka"></div>
+
+<script>
+  const vrste = [
+    { id: "plastika", naziv: "Plastika/metal" },
+    { id: "papir", naziv: "Papir" },
+    { id: "staklo", naziv: "Staklo" }
+  ];
+  const SMECE = "Smeće";
+
+  const $ = id => document.getElementById(id);
+
+  function prikaziPoruku(tekst) {
+    const p = $("poruka");
+    p.textContent = tekst;
+    p.classList.add("vidi");
+    setTimeout(() => p.classList.remove("vidi"), 2000);
+  }
+
+  // Prihvaća "28.01.", "28.1.", "28.01.2027.", odvojeno zarezom, razmakom ili novim redom
+  function parsirajDatume(ulaz, godina) {
+    const rezultat = [];
+    const regex = /(\d{1,2})\.\s*(\d{1,2})\.?(?:\s*(\d{4})\.?)?/g;
+    let m;
+    while ((m = regex.exec(ulaz)) !== null) {
+      const dan = parseInt(m[1], 10);
+      const mjesec = parseInt(m[2], 10);
+      const g = m[3] ? parseInt(m[3], 10) : godina;
+      const d = new Date(g, mjesec - 1, dan);
+      if (d.getFullYear() !== g || d.getMonth() !== mjesec - 1 || d.getDate() !== dan) {
+        return null;
+      }
+      rezultat.push(`${g}-${String(mjesec).padStart(2, "0")}-${String(dan).padStart(2, "0")}`);
+    }
+    return rezultat;
+  }
+
+  // Svi ponedjeljci u godini
+  function ponedjeljciGodine(godina) {
+    const rezultat = [];
+    const d = new Date(godina, 0, 1);
+    while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
+    while (d.getFullYear() === godina) {
+      rezultat.push(`${godina}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+      d.setDate(d.getDate() + 7);
+    }
+    return rezultat;
+  }
+
+  // Podaci po vrsti (smeće je uključeno, ali se puni automatski)
+  const podaci = {};
+  [SMECE, ...vrste.map(v => v.naziv)].forEach(n => podaci[n] = new Set());
+
+  function osvjeziBrojace() {
+    vrste.forEach(v => {
+      $("br-" + v.id).textContent = `Unosa u popisu: ${podaci[v.naziv].size}`;
+    });
+  }
+
+  // Čita polja za ručne vrste i dodaje u popis
+  function pokupiUnose() {
+    const godina = parseInt($("godina").value, 10);
+    for (const v of vrste) {
+      const ulaz = $("unos-" + v.id).value;
+      if (!ulaz.trim()) continue;
+      const datumi = parsirajDatume(ulaz, godina);
+      if (datumi === null) {
+        alert(`Neispravan datum u polju "${v.naziv}". Provjeri mjesec i dan.`);
+        return false;
+      }
+      datumi.forEach(d => podaci[v.naziv].add(d));
+      $("unos-" + v.id).value = "";
+    }
+    return true;
+  }
+
+  // Smeće: sve ponedjeljke odabrane godine
+  function dodajSmece(godina) {
+    const ponedjeljci = ponedjeljciGodine(godina);
+    ponedjeljci.forEach(d => podaci[SMECE].add(d));
+    const info = $("info-smece");
+    info.textContent = `Smeće: dodano ${ponedjeljci.length} ponedjeljaka za ${godina}.`;
+    info.style.display = "block";
+  }
+
+  function sastaviJson() {
+    const odvozi = [];
+    for (const naziv of [SMECE, ...vrste.map(v => v.naziv)]) {
+      [...podaci[naziv]].forEach(datum => odvozi.push({ tip: naziv, datum }));
+    }
+    odvozi.sort((a, b) => a.datum.localeCompare(b.datum));
+    return {
+      verzija: 1,
+      vrijeme_obavijesti: "19:00",
+      dana_prije: 1,
+      odvozi
+    };
+  }
+
+  function generiraj() {
+    const godina = parseInt($("godina").value, 10);
+    if (!godina) { alert("Upiši godinu."); return null; }
+    if (!pokupiUnose()) return null;
+    dodajSmece(godina);
+    osvjeziBrojace();
+    const json = sastaviJson();
+    $("ispis").value = JSON.stringify(json, null, 2);
+    return json;
+  }
+
+  $("generiraj").addEventListener("click", () => {
+    if (generiraj()) prikaziPoruku("JSON je generiran");
+  });
+
+  $("preuzmi").addEventListener("click", () => {
+    const json = generiraj();
+    if (!json) return;
+    const blob = new Blob([JSON.stringify(json, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "odvozi.json";
+    a.click();
+    prikaziPoruku("odvozi.json preuzet");
+  });
+
+  $("ocisti").addEventListener("click", () => {
+    if (!confirm("Obrisati sve unose iz popisa?")) return;
+    Object.values(podaci).forEach(s => s.clear());
+    $("ispis").value = "";
+    $("info-smece").style.display = "none";
+    osvjeziBrojace();
+    prikaziPoruku("Popis je obrisan");
+  });
+
+  osvjeziBrojace();
+</script>
+</body>
+</html>
