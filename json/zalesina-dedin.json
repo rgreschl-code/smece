@@ -1,0 +1,363 @@
+{
+  "mjesto": "Zalesina, Dedin",
+  "godina": 2027,
+  "verzija": 1,
+  "odvozi": [
+    {
+      "tip": "Smeće",
+      "datum": "2027-01-05"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-01-05"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-01-07"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-01-12"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-01-13"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-01-19"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-01-26"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-02-02"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-02-02"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-02-03"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-02-09"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-02-10"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-02-16"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-02-23"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-03-02"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-03-02"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-03-03"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-03-09"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-03-10"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-03-16"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-03-23"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-03-30"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-04-06"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-04-06"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-04-07"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-04-13"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-04-14"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-04-20"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-04-27"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-05-04"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-05-04"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-05-05"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-05-11"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-05-12"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-05-18"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-05-25"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-06-01"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-06-01"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-06-08"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-06-09"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-06-15"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-06-16"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-06-21"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-06-29"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-06-29"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-07-06"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-07-07"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-07-13"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-07-14"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-07-20"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-07-27"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-08-03"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-08-03"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-08-04"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-08-10"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-08-11"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-08-17"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-08-24"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-08-31"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-08-31"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-09-01"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-09-07"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-09-08"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-09-14"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-09-21"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-09-28"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-10-05"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-10-05"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-10-06"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-10-12"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-10-13"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-10-19"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-10-26"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-11-02"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-11-02"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-11-03"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-11-09"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-11-16"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-11-17"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-11-23"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-11-30"
+    },
+    {
+      "tip": "Staklo",
+      "datum": "2027-11-30"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-12-01"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-12-07"
+    },
+    {
+      "tip": "Plastika/metal",
+      "datum": "2027-12-08"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-12-14"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-12-21"
+    },
+    {
+      "tip": "Smeće",
+      "datum": "2027-12-28"
+    },
+    {
+      "tip": "Papir",
+      "datum": "2027-12-29"
+    }
+  ]
+}

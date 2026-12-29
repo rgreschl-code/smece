@@ -1,0 +1,28 @@
+{
+  "zone": [
+    {
+      "ime": "Marija Trošt, Brod na Kupi, Turke",
+      "datoteka": "marija-trost-brod-na-kupi-turke.json"
+    },
+    {
+      "ime": "Crni Lug, Malo Selo",
+      "datoteka": "crni-lug-malo-selo.json"
+    },
+    {
+      "ime": "Zalesina, Dedin",
+      "datoteka": "zalesina-dedin.json"
+    },
+    {
+      "ime": "Delnice (PON)",
+      "datoteka": "delnice-pon.json"
+    },
+    {
+      "ime": "Delnice (UTO)",
+      "datoteka": "delnice-uto.json"
+    },
+    {
+      "ime": "Lučice",
+      "datoteka": "lucice.json"
+    }
+  ]
+}
